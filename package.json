@@ -1,0 +1,30 @@
+{
+  "name": "farhan-dashboard",
+  "version": "1.0.0",
+  "description": "داشبورد مدیریت فرهان کاشانه بیرجند",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "pkg . --targets node18-win-x64 --output farhan-dashboard.exe"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "uploads/**/*",
+      "db/**/*"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ]
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}
