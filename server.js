@@ -183,7 +183,7 @@ db.exec(createTablesSQL, (err) => {
                 console.log('Creating admin user...');
                 const adminData = {
                     id: 'admin_' + Date.now(), username: 'admin', fullname: 'مدیر سامانه',
-                    password: 'admin123', roleTitle: 'System Admin', status: 'active',
+                    password: '123456', roleTitle: 'System Admin', status: 'active',
                     customPerms: JSON.stringify({
                         "dashboard": true, "history.view": true,
                         "projects": true, "projects.list": true, "projects.edit": true,
