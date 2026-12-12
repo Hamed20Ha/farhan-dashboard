@@ -283,7 +283,14 @@ app.get('/api/data/:collection', (req, res) => {
     if (!VALID_COLLECTIONS.includes(collection)) return res.status(400).json({ error: 'Invalid collection' });
     db.all('SELECT * FROM ' + collection, [], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
-        res.json(parseFields(collection, rows));
+        var result = parseFields(collection, rows);
+if (collection === 'users') {
+    result = result.map(function(u) {
+        u.projectAccessAll = (u.projectAccessAll === 1 || u.projectAccessAll === true);
+        return u;
+    });
+}
+res.json(result);
     });
 });
 
